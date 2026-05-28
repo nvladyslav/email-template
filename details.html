@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BabyCare to Grade 9 — New School & Childcare Contracts · ClassOwl</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --fg: #141414;
+      --fg-2: #1f1f1f;
+      --muted: #6b6b6b;
+      --border: #e5e7eb;
+      --border-soft: #f0f0f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-on: #ffffff;
+
+      --font-body: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+
+      --radius-card: 28px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; margin: 0; }
+    h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 700; color: var(--fg); }
+
+    .page {
+      min-height: 100vh;
+      padding: 32px 24px 64px;
+    }
+    .doc {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 48px;
+      box-shadow: 0 1px 0 rgba(20,20,20,0.02);
+    }
+    @media (max-width: 640px) {
+      .page { padding: 16px 12px 40px; }
+      .doc { padding: 28px 22px; border-radius: 22px; }
+    }
+
+    /* lang chip */
+    .lang-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    /* heading + alert badge */
+    h1 {
+      font-size: clamp(26px, 3.4vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
+      margin: 0 0 18px;
+    }
+    h3 {
+      font-size: 15px;
+      line-height: 1.4;
+      margin: 0 0 8px;
+    }
+
+    .alert-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--fg);
+      margin: 0 0 28px;
+    }
+    .alert-badge svg { flex-shrink: 0; }
+
+    .lead-stack > * + * { margin-top: 16px; }
+    .lead-stack p {
+      color: var(--fg-2);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .lead-stack strong { font-weight: 700; color: var(--fg); }
+
+    /* section spacing + scroll anchor */
+    section {
+      scroll-margin-top: 24px;
+      padding-top: 36px;
+      margin-top: 36px;
+      border-top: 1px solid var(--border-soft);
+    }
+    section:first-of-type { border-top: 0; padding-top: 28px; margin-top: 28px; }
+
+    .body-stack > * + * { margin-top: 14px; }
+    .body-stack p, .body-stack li {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--fg-2);
+    }
+    .body-stack ul, .body-stack ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .body-stack li + li { margin-top: 8px; }
+    .body-stack strong { color: var(--fg); font-weight: 700; }
+
+    /* sub-block (h3 + p group inside a section) */
+    .subblock + .subblock { margin-top: 22px; }
+
+    /* table */
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      margin: 18px 0 6px;
+    }
+    .tbl th, .tbl td {
+      text-align: left;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl th {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13.5px;
+      padding-top: 0;
+    }
+    .tbl td:first-child { color: var(--fg-2); padding-right: 24px; width: 50%; }
+    .tbl td strong { font-weight: 700; color: var(--fg); }
+    .tbl td .sub { display: block; color: var(--muted); font-weight: 400; font-size: 13.5px; margin-top: 2px; }
+
+    /* contact block */
+    .contact {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--fg-2);
+      margin-top: 18px;
+    }
+    .contact a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .contact a:hover { color: var(--accent-hover); }
+
+    /* CTA stack */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .btn svg { width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="doc" data-od-id="details-doc">
+
+      <p class="lang-tag">English</p>
+
+      <h1>BabyCare to Grade 9: New School Contract and Childcare Contracts as of the 2026/27 School Year</h1>
+
+      <div class="alert-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2z"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Important Information for All Parents</span>
+      </div>
+
+      <div class="lead-stack">
+        <p>Dear Parents,</p>
+        <p>With the introduction of our new school management system, <strong>ClassOwl</strong>, and the new tuition fee regulations taking effect for the <strong>2026/27</strong> school year, we are renewing our contracts. This ensures that our records are up to date and comply with current legal requirements&nbsp;– particularly with regard to data protection.</p>
+        <p>Going forward, you will receive <strong>two separate contracts</strong>: a School Contract and a Childcare Contract. This separation provides you with clear advantages.</p>
+      </div>
+
+      <!-- ───── 1 · What Do the Contracts Cover? ───── -->
+      <section id="contracts" data-od-id="sec-contracts">
+        <h2>What Do the Contracts Cover?</h2>
+        <div class="body-stack">
+          <div class="subblock">
+            <h3>School Contract</h3>
+            <p>The School Contract covers regular schooling as well as additional educational offerings such as our German or English Language Booster programmes.</p>
+          </div>
+          <div class="subblock">
+            <h3>Childcare Contract</h3>
+            <p>The Childcare Contract covers supervision and care during before- and after-school hours, breaks, lunchtime, as well as during camps, excursions, and school events. Holiday care and extracurricular activities are not part of this contract and will be billed separately.</p>
+            <p>Full-day care for BabyCare and Pre-Kindergarten is regulated in the Childcare Contract.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───── 2 · Important: Mandatory ───── -->
+      <section id="mandatory" data-od-id="sec-mandatory">
+        <h2>Important: The Childcare Contract Is Mandatory</h2>
+        <div class="body-stack">
+          <p>For all children from Kindergarten through Grade 9, the Childcare Contract is a mandatory part of the overall package.</p>
+          <p>Without a signed Childcare Contract, the School Contract will not become effective. Both contracts together form the contractual basis for your child's attendance at our school.</p>
+        </div>
+      </section>
+
+      <!-- ───── 3 · Your Benefits ───── -->
+      <section id="benefits" data-od-id="sec-benefits">
+        <h2>Your Benefits at a Glance</h2>
+        <div class="body-stack">
+          <ul>
+            <li><strong>Tax Savings:</strong> Childcare services qualify as third-party childcare expenses and are tax-deductible. This directly reduces your taxable income.</li>
+            <li><strong>Legal Certainty:</strong> The clear contractual separation ensures transparency regarding costs and services and complies with current legal requirements.</li>
+            <li><strong>Updated Records:</strong> Your contract documents will be brought up to date&nbsp;– particularly with regard to data protection.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───── 4 · Tax Deductibility ───── -->
+      <section id="tax" data-od-id="sec-tax">
+        <h2>Tax Deductibility in Detail</h2>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Grade level</th>
+              <th>Tax-deductible per child per year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BabyCare and Pre-Kindergarten <span class="sub">(EarlyYears)</span></td>
+              <td><strong>Up to CHF 6'200</strong></td>
+            </tr>
+            <tr>
+              <td>Kindergarten to Grade 9 <span class="sub">(up to age 14)</span></td>
+              <td><strong>CHF 3'200</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="body-stack" style="margin-top:18px">
+          <p><strong>Please note:</strong></p>
+          <ul>
+            <li>Deductible amounts may vary in other cantons.</li>
+            <li>From the age of 15 onwards, childcare costs are no longer tax-deductible.</li>
+            <li>Whether additional costs for EarlyCare, LateCare, and Clubs can be claimed depends on cantonal regulations. Please get in touch with the relevant authority in your canton for clarification.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ───── 5 · Which Contracts Do You Need? ───── -->
+      <section id="which-contracts" data-od-id="sec-which">
+        <h2>Which Contracts Do You Need?</h2>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>For the 2026/27 school year, your child will attend the following school section</th>
+              <th>Required contracts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BabyCare or Pre-Kindergarten</td>
+              <td><strong>Childcare Contract</strong></td>
+            </tr>
+            <tr>
+              <td>Kindergarten to Grade 9</td>
+              <td>
+                <strong>School Admission Contract<br/>and Childcare Contract</strong>
+                <span class="sub">(both mandatory)</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ───── 6 · What You Need to Do ───── -->
+      <section id="what-to-do" data-od-id="sec-todo">
+        <h2>What You Need to Do</h2>
+        <div class="body-stack">
+          <ol>
+            <li>Please complete the contract for your child <strong>electronically</strong> using the link above. The contract contains pre-filled personal information. Please check that this information is up to date.</li>
+            <li><strong>Both parents</strong> must sign the contract(s).</li>
+            <li>Please return the signed contracts <strong>no later than the end of May</strong>.</li>
+          </ol>
+          <p>Please note that, for administrative reasons, we can only accept electronically signed contracts.</p>
+          <p style="margin-top:18px"><strong>Important Note for Parents with Recent Contracts:</strong><br/>If your child enrolled in the 2024/25 school year or later and you have already signed a more recent version of the contract, we kindly ask you to sign the new version again. The updated tuition fee regulations require adjustments to all contracts.</p>
+          <p><strong>Payment Terms:</strong><br/>Any change to the previous payment method in the new contract shall take effect only in the 2027/28 school year.</p>
+          <div class="contact">
+            <p>If you have any questions, please feel free to contact:</p>
+            <p>
+              Susanne Rutsch: <a href="mailto:susanne.rutsch@obs.school">susanne.rutsch@obs.school</a><br/>
+              Marie-Luise Simoncini: <a href="mailto:marie-luise.simoncini@obs.school">marie-luise.simoncini@obs.school</a>
+            </p>
+            <p>Thank you very much for your support and cooperation.</p>
+            <p>Kind regards</p>
+          </div>
+          <div class="cta-stack">
+            <a class="btn btn-primary" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              Complete Childcare Contract
+            </a>
+            <a class="btn btn-secondary" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+              Complete School &amp; Childcare Contract
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+</body>
+</html>

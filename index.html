@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BabyCare – 9. Klasse · Neue Schul- und Betreuungsverträge · ClassOwl</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --fg: #141414;
+      --fg-2: #1f1f1f;
+      --muted: #6b6b6b;
+      --border: #e5e7eb;
+      --border-soft: #ececec;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eef2ff;
+      --accent-on: #ffffff;
+
+      --font-body: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+
+      --radius-card: 16px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    p { text-wrap: pretty; margin: 0; }
+    h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 700; color: var(--fg); }
+
+    /* ─── email shell ─────────────────────────────────────────────── */
+    .mail {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+    .brand {
+      margin: 0 0 24px;
+    }
+    .brand img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-card);
+      object-fit: cover;
+      margin: 0 0 28px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0 0 28px;
+    }
+
+    .alert-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--fg);
+      margin: 0 0 22px;
+    }
+    .alert-badge svg { flex-shrink: 0; }
+
+    .lead-stack > * + * { margin-top: 14px; }
+    .lead-stack p {
+      color: var(--fg-2);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .lead-stack strong { font-weight: 700; color: var(--fg); }
+
+    /* ─── anchor link list ──────────────────────────────────────── */
+    .anchors {
+      margin: 22px 0 8px;
+    }
+    .anchors a {
+      display: block;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.005em;
+      transition: color 0.12s ease;
+    }
+    .anchors a:first-child { border-top: 1px solid var(--border-soft); }
+    .anchors a:hover { color: var(--accent-hover); }
+    .anchors a .label {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    .anchors a .arrow {
+      display: inline-block;
+      transition: transform 0.15s ease;
+      margin-left: 4px;
+    }
+    .anchors a:hover .arrow { transform: translateX(3px); }
+
+    /* ─── contact block ─────────────────────────────────────────── */
+    .contact {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--fg-2);
+      margin-top: 22px;
+    }
+    .contact a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .contact a:hover { color: var(--accent); }
+
+    .closing { margin-top: 14px; color: var(--fg-2); font-size: 14.5px; }
+
+    /* ─── CTAs ──────────────────────────────────────────────────── */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--fg); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* ─── signature + school footer ─────────────────────────────── */
+    .sig {
+      margin-top: 36px;
+      color: var(--fg-2);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .sig .name { font-weight: 700; color: var(--fg); }
+    .school-info {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .school-info a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .school-info a:hover { color: var(--accent); }
+
+    /* ─── language divider ──────────────────────────────────────── */
+    .lang-divider {
+      display: block;
+      margin: 56px 0 36px;
+      height: 1px;
+      background: var(--border);
+      border: 0;
+    }
+    .lang-section + .lang-section { margin-top: 0; }
+
+    @media (max-width: 480px) {
+      .mail { padding: 16px 16px 40px; }
+      h1 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mail" data-od-id="mail">
+
+    <!-- ═════════════════════════════════════════════════════════════
+         BLOCK 1 · DEUTSCH
+         ═════════════════════════════════════════════════════════════ -->
+    <section class="lang-section" lang="de" data-od-id="lang-de">
+
+      <div class="brand">
+        <img src="mppq2vk2-Logo.png" alt="ClassOwl" width="120" height="32" />
+      </div>
+
+      <img class="hero" src="hero.png" alt="Schülerinnen und Schüler beim Schachunterricht" />
+
+      <h1>BabyCare – 9. Klasse: Neue Schul- und Betreuungsverträge ab Schuljahr 2026/27</h1>
+
+      <div class="alert-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2z"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Wichtige Informationen für alle Eltern</span>
+      </div>
+
+      <div class="lead-stack">
+        <p>Liebe Eltern,</p>
+        <p>Im Rahmen der Einführung unseres neuen Schulmanagementsystems <strong>ClassOwl</strong> und des Inkrafttretens des neuen Schulgeldreglements für das Schuljahr <strong>2026/27</strong> erneuern wir unsere Verträge. Dies dient dazu, unsere Systeme auf den aktuellen Stand zu bringen und den geltenden rechtlichen Anforderungen&nbsp;– insbesondere im Datenschutz&nbsp;– zu entsprechen.</p>
+        <p>Künftig erhalten Sie <strong>zwei getrennte Verträge</strong>: einen Schulvertrag und einen Betreuungsvertrag. Diese Trennung bringt Ihnen handfeste Vorteile.</p>
+      </div>
+
+      <nav class="anchors" aria-label="Inhaltsverzeichnis (Deutsch)">
+        <a href="https://nvladyslav.github.io/email-template/details-de.html#contracts"><span class="label">Was regeln die Verträge?</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details-de.html#mandatory"><span class="label">Wichtig: Betreuungsvertrag ist obligatorisch</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details-de.html#benefits"><span class="label">Ihre Vorteile auf einen Blick</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details-de.html#tax"><span class="label">Steuerliche Absetzbarkeit im Detail</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details-de.html#which-contracts"><span class="label">Welche Verträge benötigen Sie?</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details-de.html#what-to-do"><span class="label">So gehen Sie vor</span> <span class="arrow">→</span></a>
+      </nav>
+
+      <div class="contact">
+        <p>Bei Fragen wenden Sie sich gerne an:</p>
+        <p>
+          Susanne Rutsch: <a href="mailto:susanne.rutsch@obs.school">susanne.rutsch@obs.school</a><br/>
+          Marie-Luise Simoncini: <a href="mailto:marie-luise.simoncini@obs.school">marie-luise.simoncini@obs.school</a>
+        </p>
+        <p class="closing">Vielen Dank für Ihre Unterstützung und Kooperation.</p>
+        <p class="closing">Herzliche Grüsse</p>
+      </div>
+
+      <div class="cta-stack">
+        <a class="btn btn-primary" href="https://nvladyslav.github.io/email-template/details-de.html#what-to-do">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Zum Betreuungsvertrag
+        </a>
+        <a class="btn btn-secondary" href="https://nvladyslav.github.io/email-template/details-de.html#what-to-do">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Zum Schulvertrag &amp; Betreuungsvertrag
+        </a>
+      </div>
+
+      <div class="sig">
+        <span class="name">Susanne Katharina Rutsch</span><br/>
+        Head of Customer Relations
+      </div>
+      <div class="school-info">
+        OBS Obersee Bilingual School AG · Sihleggstrasse 9 · CH-8832 Wollerau ·<br/>
+        Phone +41 555 11 38 00 · <a href="mailto:info@obs.school">info@obs.school</a> · <a href="https://www.obs.school">www.obs.school</a>
+      </div>
+    </section>
+
+    <hr class="lang-divider" />
+
+    <!-- ═════════════════════════════════════════════════════════════
+         BLOCK 2 · ENGLISH
+         ═════════════════════════════════════════════════════════════ -->
+    <section class="lang-section" lang="en" data-od-id="lang-en">
+
+      <div class="brand">
+        <img src="mppq2vk2-Logo.png" alt="ClassOwl" width="120" height="32" />
+      </div>
+
+      <h1>BabyCare to Grade 9: New School Contract and Childcare Contracts as of the 2026/27 School Year</h1>
+
+      <div class="alert-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2z"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Important Information for All Parents</span>
+      </div>
+
+      <div class="lead-stack">
+        <p>Dear Parents,</p>
+        <p>With the introduction of our new school management system, <strong>ClassOwl</strong>, and the new tuition fee regulations taking effect for the <strong>2026/27</strong> school year, we are renewing our contracts. This ensures that our records are up to date and comply with current legal requirements&nbsp;– particularly with regard to data protection.</p>
+        <p>Going forward, you will receive <strong>two separate contracts</strong>: a School Contract and a Childcare Contract. This separation provides you with clear advantages.</p>
+      </div>
+
+      <nav class="anchors" aria-label="Table of contents (English)">
+        <a href="https://nvladyslav.github.io/email-template/details.html#contracts"><span class="label">What Do the Contracts Cover?</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details.html#mandatory"><span class="label">Important: The Childcare Contract Is Mandatory</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details.html#benefits"><span class="label">Your Benefits at a Glance</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details.html#tax"><span class="label">Tax Deductibility in Detail</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details.html#which-contracts"><span class="label">Which Contracts Do You Need?</span> <span class="arrow">→</span></a>
+        <a href="https://nvladyslav.github.io/email-template/details.html#what-to-do"><span class="label">What You Need to Do</span> <span class="arrow">→</span></a>
+      </nav>
+
+      <div class="contact">
+        <p>If you have any questions, please feel free to contact:</p>
+        <p>
+          Susanne Rutsch: <a href="mailto:susanne.rutsch@obs.school">susanne.rutsch@obs.school</a><br/>
+          Marie-Luise Simoncini: <a href="mailto:marie-luise.simoncini@obs.school">marie-luise.simoncini@obs.school</a>
+        </p>
+        <p class="closing">Thank you very much for your support and cooperation.</p>
+        <p class="closing">Kind regards</p>
+      </div>
+
+      <div class="cta-stack">
+        <a class="btn btn-primary" href="https://nvladyslav.github.io/email-template/details.html#what-to-do">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Complete Childcare Contract
+        </a>
+        <a class="btn btn-secondary" href="https://nvladyslav.github.io/email-template/details.html#what-to-do">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Complete School &amp; Childcare Contract
+        </a>
+      </div>
+
+      <div class="sig">
+        <span class="name">Susanne Katharina Rutsch</span><br/>
+        Head of Customer Relations
+      </div>
+      <div class="school-info">
+        OBS Obersee Bilingual School AG · Sihleggstrasse 9 · CH-8832 Wollerau ·<br/>
+        Phone +41 555 11 38 00 · <a href="mailto:info@obs.school">info@obs.school</a> · <a href="https://www.obs.school">www.obs.school</a>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
